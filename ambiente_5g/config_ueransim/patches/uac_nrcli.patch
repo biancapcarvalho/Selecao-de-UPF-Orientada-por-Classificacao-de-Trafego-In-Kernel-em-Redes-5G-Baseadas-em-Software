@@ -1,0 +1,42 @@
+diff --git a/src/ue/nas/mm/access.cpp b/src/ue/nas/mm/access.cpp
+index 2a38834..5412a47 100644
+--- a/src/ue/nas/mm/access.cpp
++++ b/src/ue/nas/mm/access.cpp
+@@ -267,9 +267,20 @@ EUacResult NasMm::performUac()
+ 
+     auto uacCtl = LightSync<UacInput, UacOutput>::MakeShared(100, 0, std::move(uacInput));
+ 
+-    auto w = std::make_unique<NmUeNasToRrc>(NmUeNasToRrc::PERFORM_UAC);
+-    w->uacCtl = uacCtl;
+-    m_base->rrcTask->push(std::move(w));
++    // PFC2: comandos do nr-cli (ex.: ps-establish) rodam com as tarefas NAS, RRC e RLS pausadas (cmd_handler). A RRC
++    // pausada não atende o pedido de UAC em 100 ms, o pedido de sessão é dado como barrado e só sai na retransmissão
++    // por T3580. Com a RRC pausada, o estado dela não muda, e a verificação é feita aqui mesmo, como o cmd_handler já
++    // faz com o estado do NAS. Fora do nr-cli, o caminho original (mensagem para a tarefa RRC) não muda.
++    if (m_base->rrcTask->isPauseConfirmed())
++    {
++        m_base->rrcTask->performUac(uacCtl);
++    }
++    else
++    {
++        auto w = std::make_unique<NmUeNasToRrc>(NmUeNasToRrc::PERFORM_UAC);
++        w->uacCtl = uacCtl;
++        m_base->rrcTask->push(std::move(w));
++    }
+ 
+     auto uacOutput = uacCtl->waitForProcess();
+ 
+diff --git a/src/ue/rrc/task.hpp b/src/ue/rrc/task.hpp
+index 33f91a7..977fe82 100644
+--- a/src/ue/rrc/task.hpp
++++ b/src/ue/rrc/task.hpp
+@@ -47,6 +47,9 @@ namespace nr::ue
+ 
+ class UeRrcTask : public NtsTask
+ {
++    // PFC2: o NAS faz a verificação de acesso (UAC) direto quando a RRC está pausada pelo nr-cli
++    friend class NasMm;
++
+   private:
+     TaskBase *m_base;
+     std::unique_ptr<Logger> m_logger;
