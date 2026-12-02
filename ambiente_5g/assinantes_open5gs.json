@@ -1,0 +1,212 @@
+[
+    {
+        "_id": {
+            "$oid": "6acd36314a3692c02bb54af2"
+        },
+        "schema_version": 1,
+        "imsi": "999700000000001",
+        "msisdn": [],
+        "imeisv": [],
+        "mme_host": [],
+        "mm_realm": [],
+        "purge_flag": [],
+        "slice": [
+            {
+                "sst": 1,
+                "sd": "010203",
+                "default_indicator": true,
+                "session": [
+                    {
+                        "name": "padrao",
+                        "type": 3,
+                        "qos": {
+                            "index": 9,
+                            "arp": {
+                                "priority_level": 8,
+                                "pre_emption_capability": 1,
+                                "pre_emption_vulnerability": 2
+                            }
+                        },
+                        "ambr": {
+                            "downlink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            },
+                            "uplink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            }
+                        },
+                        "pcc_rule": [],
+                        "_id": {
+                            "$oid": "6acd36314a3692c02bb54af3"
+                        },
+                        "ue": {
+                            "ipv4": "10.45.0.2"
+                        }
+                    },
+                    {
+                        "name": "seguranca",
+                        "type": 3,
+                        "qos": {
+                            "index": 9,
+                            "arp": {
+                                "priority_level": 8,
+                                "pre_emption_capability": 1,
+                                "pre_emption_vulnerability": 2
+                            }
+                        },
+                        "ambr": {
+                            "downlink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            },
+                            "uplink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            }
+                        },
+                        "pcc_rule": [],
+                        "_id": {
+                            "$oid": "6ad516fc1454e52da68686f2"
+                        },
+                        "ue": {
+                            "ipv4": "10.45.0.2"
+                        }
+                    }
+                ],
+                "_id": {
+                    "$oid": "6acd36314a3692c02bb54af4"
+                }
+            }
+        ],
+        "security": {
+            "k": "465B5CE8B199B49FAA5F0A2EE238A6BC",
+            "op": null,
+            "opc": "E8ED289DEBA952E4283B05E88E81948D",
+            "amf": "8000",
+            "sqn": 2273
+        },
+        "ambr": {
+            "downlink": {
+                "value": 1000000000,
+                "unit": 0
+            },
+            "uplink": {
+                "value": 1000000000,
+                "unit": 0
+            }
+        },
+        "access_restriction_data": 32,
+        "network_access_mode": 0,
+        "subscriber_status": 0,
+        "operator_determined_barring": 0,
+        "subscribed_rau_tau_timer": 12,
+        "__v": 0
+    },
+    {
+        "_id": {
+            "$oid": "6ad3dbea89e3bac81bcaa091"
+        },
+        "schema_version": 1,
+        "imsi": "999700000000002",
+        "msisdn": [],
+        "imeisv": [],
+        "mme_host": [],
+        "mm_realm": [],
+        "purge_flag": [],
+        "slice": [
+            {
+                "sst": 1,
+                "sd": "010203",
+                "default_indicator": true,
+                "session": [
+                    {
+                        "name": "padrao",
+                        "type": 3,
+                        "qos": {
+                            "index": 9,
+                            "arp": {
+                                "priority_level": 8,
+                                "pre_emption_capability": 1,
+                                "pre_emption_vulnerability": 2
+                            }
+                        },
+                        "ambr": {
+                            "downlink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            },
+                            "uplink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            }
+                        },
+                        "pcc_rule": [],
+                        "_id": {
+                            "$oid": "6ad3dbea89e3bac81bcaa092"
+                        },
+                        "ue": {
+                            "ipv4": "10.45.0.3"
+                        }
+                    },
+                    {
+                        "name": "seguranca",
+                        "type": 3,
+                        "qos": {
+                            "index": 9,
+                            "arp": {
+                                "priority_level": 8,
+                                "pre_emption_capability": 1,
+                                "pre_emption_vulnerability": 2
+                            }
+                        },
+                        "ambr": {
+                            "downlink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            },
+                            "uplink": {
+                                "value": 1000000000,
+                                "unit": 0
+                            }
+                        },
+                        "pcc_rule": [],
+                        "_id": {
+                            "$oid": "6ad516fc1454e52da68686f4"
+                        },
+                        "ue": {
+                            "ipv4": "10.45.0.3"
+                        }
+                    }
+                ],
+                "_id": {
+                    "$oid": "6ad3dbea89e3bac81bcaa093"
+                }
+            }
+        ],
+        "security": {
+            "k": "465B5CE8B199B49FAA5F0A2EE238A6BC",
+            "op": null,
+            "opc": "E8ED289DEBA952E4283B05E88E81948D",
+            "amf": "8000",
+            "sqn": 705
+        },
+        "ambr": {
+            "downlink": {
+                "value": 1000000000,
+                "unit": 0
+            },
+            "uplink": {
+                "value": 1000000000,
+                "unit": 0
+            }
+        },
+        "access_restriction_data": 32,
+        "network_access_mode": 0,
+        "subscriber_status": 0,
+        "operator_determined_barring": 0,
+        "subscribed_rau_tau_timer": 12,
+        "__v": 0
+    }
+]
