@@ -45,7 +45,7 @@ experimentos/                   scripts de execução
 
 ## Execução dos experimentos
 
-O `run_bateria.sh` roda um modelo depois do outro, cada um com o classificador `~/classificador_<modelo>_w<W>`. Para cada modelo, ele roda 30 iterações dos seis cenários (`normal`, `nplus`, `a1_07`, `a1_10`, `a1_15`, `a2`), cada cenário sem e com o controlador.
+O `run_bateria.sh` roda um modelo depois do outro, cada um com o classificador `~/classificadores/_<modelo>_w<W>`. Para cada modelo, ele roda 30 iterações dos seis cenários (`normal`, `nplus`, `a1_07`, `a1_10`, `a1_15`, `a2`), cada cenário sem e com o controlador.
 
 | Configuração | Comando |
 |---|---|
